@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L&amp;T Energy Fabrication Planning Admin Panel</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <span class="brand-mark">L&amp;T</span>
+        <div>
+          <strong>Energy Dockyard</strong>
+          <small>Fabrication Planning</small>
+        </div>
+      </div>
+      <nav>
+        <a class="active" href="#overview">Command Centre</a>
+        <a href="#hierarchy">Plan Hierarchy</a>
+        <a href="#materials">Plate &amp; Grade Master</a>
+        <a href="#sequence">Load / Cut Sequence</a>
+        <a href="#iot">IoT Verification</a>
+        <a href="#users">Users &amp; Audit</a>
+      </nav>
+      <div class="sidebar-card">
+        <span>Plan Status</span>
+        <strong>Published with 2 shortfalls</strong>
+        <small>Last sync: 13 Jul 2026, 09:42 UTC</small>
+      </div>
+    </aside>
+
+    <main>
+      <header class="hero" id="overview">
+        <div>
+          <p class="eyebrow">Admin Panel • BRD v1.0</p>
+          <h1>Fabrication Load &amp; Cutting Sequence Planning</h1>
+          <p>
+            One shared application for assembly unit plate loading, girder cutting,
+            TOP/BOTTOM sub-assembly merges, Cubicle Block readiness, procurement
+            alerts, and IoT sequence compliance.
+          </p>
+        </div>
+        <div class="hero-actions" aria-label="Plan actions">
+          <button>Run Material Check</button>
+          <button class="secondary">Publish Plan</button>
+        </div>
+      </header>
+
+      <section class="metrics" aria-label="Plan health metrics">
+        <article><span>Blocks</span><strong>4</strong><small>2 on track • 1 delayed • 1 at risk</small></article>
+        <article><span>Assembly Units</span><strong>32</strong><small>24 IoT verified steps today</small></article>
+        <article><span>Girders Ready</span><strong>18/26</strong><small>69% cut completion</small></article>
+        <article><span>Open Alerts</span><strong>7</strong><small>2 procurement • 3 TAT • 2 sequence</small></article>
+      </section>
+
+      <section class="grid two-column">
+        <article class="panel" id="hierarchy">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Configurable hierarchy</p>
+              <h2>Cubicle Block Plan Tree</h2>
+            </div>
+            <span class="badge warning">TAT risk</span>
+          </div>
+          <ol class="timeline">
+            <li><strong>Cubicle Block CB-2407</strong><span>Planned TAT 12d • Actual 8d elapsed</span></li>
+            <li><strong>TOP Sub-assembly</strong><span>10 top units • horizontal connection QA pending</span></li>
+            <li><strong>BOTTOM Sub-assembly</strong><span>6 bottom units • shear key confirmation complete</span></li>
+            <li><strong>Merged Unit MU-14</strong><span>AU-14 + GR-14 • vertical dowel sign-off required</span></li>
+            <li><strong>Plate Step PL-AH36-221</strong><span>IoT matched • consumed into AU-14</span></li>
+          </ol>
+        </article>
+
+        <article class="panel" id="materials">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Material availability</p>
+              <h2>Steel Plate &amp; Grade Master</h2>
+            </div>
+            <span class="badge danger">2 shortfalls</span>
+          </div>
+          <table>
+            <thead><tr><th>Grade</th><th>Available</th><th>Required</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>AH36 / 18mm</td><td>42</td><td>38</td><td><span class="status ok">Available</span></td></tr>
+              <tr><td>DH36 / 22mm</td><td>12</td><td>19</td><td><span class="status danger">Procure 7</span></td></tr>
+              <tr><td>EH40 / 30mm</td><td>6</td><td>8</td><td><span class="status danger">Procure 2</span></td></tr>
+              <tr><td>A572 Gr.50</td><td>31</td><td>20</td><td><span class="status ok">Available</span></td></tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <section class="panel" id="sequence">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Published sequence board</p>
+            <h2>Load, Cut, Merge &amp; Join Schedule</h2>
+          </div>
+          <span class="badge">Role-filtered consumer view</span>
+        </div>
+        <div class="kanban" aria-label="Fabrication sequence columns">
+          <div><h3>Plate Loading</h3><p>AU-14 step 05 • AH36 plate PL-221</p><span class="status ok">On sequence</span></div>
+          <div><h3>Girder Cutting</h3><p>GR-14 • source plate PL-334 • width 1000 mm</p><span class="status warn">Due 14 Jul</span></div>
+          <div><h3>Merge</h3><p>MU-14 ready after vertical connection confirmation</p><span class="status warn">QA hold</span></div>
+          <div><h3>Final Join</h3><p>CB-2407 awaits TOP/BOTTOM readiness notification</p><span class="status muted">Pending</span></div>
+        </div>
+      </section>
+
+      <section class="grid two-column">
+        <article class="panel" id="iot">
+          <div class="panel-heading"><div><p class="eyebrow">Near real-time controls</p><h2>IoT Sequence Verification</h2></div><span class="badge ok">Live</span></div>
+          <ul class="event-list">
+            <li><strong>09:41</strong> PL-AH36-221 matched AU-14 step 05</li>
+            <li><strong>09:35</strong> Manual override approved for sensor fault at Station A2</li>
+            <li><strong>09:12</strong> Exception: PL-DH36-188 scanned out of order for AU-09</li>
+          </ul>
+        </article>
+        <article class="panel" id="users">
+          <div class="panel-heading"><div><p class="eyebrow">Administration</p><h2>Roles, Alerts &amp; Audit</h2></div><span class="badge">RBAC</span></div>
+          <div class="role-grid">
+            <span>Production Planner</span><span>Yard Inventory Manager</span><span>Cutting Supervisor</span><span>Shop Floor Lead</span><span>QA/QC Inspector</span><span>Sourcing Team</span><span>Erection Team</span><span>System Admin</span>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
